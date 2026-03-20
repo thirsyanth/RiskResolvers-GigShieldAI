@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>GigShield | AI-Powered Income Protection for Gig Workers</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:    #0b1221;
+  --navy2:   #111d33;
+  --navy3:   #172244;
+  --slate:   #1e2d4a;
+  --blue:    #2563eb;
+  --blue2:   #3b82f6;
+  --blue3:   #60a5fa;
+  --emerald: #059669;
+  --emer2:   #10b981;
+  --emer3:   #34d399;
+  --amber:   #d97706;
+  --amb2:    #f59e0b;
+  --red:     #dc2626;
+  --red2:    #ef4444;
+  --white:   #f8faff;
+  --gray:    rgba(248,250,255,0.55);
+  --gray2:   rgba(248,250,255,0.25);
+  --gray3:   rgba(248,250,255,0.08);
+  --bd:      rgba(248,250,255,0.1);
+  --bd2:     rgba(248,250,255,0.18);
+  --ff-d:    'Manrope',sans-serif;
+  --ff-b:    'Inter',sans-serif;
+  --ff-m:    'IBM Plex Mono',monospace;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--ff-b);background:var(--navy);color:var(--white);overflow-x:hidden;min-height:100vh;font-size:15px}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--navy2)}
+::-webkit-scrollbar-thumb{background:var(--slate);border-radius:10px}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+@keyframes spinR{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.fu{animation:fadeUp .55s cubic-bezier(.2,1,.3,1) both}
+.fu1{animation:fadeUp .55s .06s cubic-bezier(.2,1,.3,1) both}
+.fu2{animation:fadeUp .55s .12s cubic-bezier(.2,1,.3,1) both}
+.fu3{animation:fadeUp .55s .18s cubic-bezier(.2,1,.3,1) both}
+.fu4{animation:fadeUp .55s .24s cubic-bezier(.2,1,.3,1) both}
+.fu5{animation:fadeUp .55s .30s cubic-bezier(.2,1,.3,1) both}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  height:62px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 2.5rem;
+  background:rgba(11,18,33,.92);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--bd);
+}
+.nav-brand{display:flex;align-items:center;gap:12px;cursor:pointer}
+.nav-logo-box{
+  width:40px;height:40px;border-radius:10px;
+  background:linear-gradient(140deg,#1d4ed8 0%,#0d9488 100%);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 16px rgba(29,78,216,.4);flex-shrink:0;
+}
+.nav-logo-box svg{width:24px;height:24px;display:block}
+.nav-brand-stack{display:flex;flex-direction:column;gap:1px}
+.nav-brand-name{font-family:var(--ff-d);font-weight:800;font-size:18px;letter-spacing:-.5px;color:var(--white);line-height:1.1}
+.nav-brand-name span{color:#60a5fa}
+.nav-brand-tag{font-family:var(--ff-m);font-size:9px;color:rgba(248,250,255,.35);letter-spacing:2px;text-transform:uppercase}
+.nav-center{display:flex;gap:2px}
+.nb{
+  font-family:var(--ff-b);font-size:13px;font-weight:500;
+  color:var(--gray);background:none;border:none;border-radius:8px;
+  padding:7px 14px;cursor:pointer;transition:all .2s;
+}
+.nb:hover{color:var(--white);background:var(--gray3)}
+.nb.on{color:var(--white);background:var(--blue);font-weight:600}
+.nav-right{display:flex;align-items:center;gap:12px}
+.live-indicator{
+  display:flex;align-items:center;gap:6px;font-family:var(--ff-m);font-size:11px;
+  color:var(--emer2);background:rgba(5,150,105,.12);border:1px solid rgba(16,185,129,.25);
+  border-radius:20px;padding:5px 12px;
+}
+.live-dot{width:6px;height:6px;border-radius:50%;background:var(--emer2);animation:pulse 2s ease infinite}
+.nav-av{
+  width:34px;height:34px;border-radius:8px;
+  background:linear-gradient(135deg,#1d4ed8,#0d9488);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--ff-d);font-weight:700;font-size:11px;letter-spacing:-.3px;
+  color:#fff;cursor:pointer;border:1px solid rgba(255,255,255,.15);
+}
+
+/* ── PAGES ── */
+.page{display:none;min-height:100vh;padding-top:62px;position:relative;overflow:hidden}
+.page.on{display:block}
+
+/* ══════════════════════════════
+   HOME
+══════════════════════════════ */
+#p-home{background:var(--navy)}
+
+/* BG MESH */
+.mesh{position:absolute;pointer-events:none;z-index:0;opacity:.6}
+.mesh-1{
+  top:-200px;right:-200px;width:700px;height:700px;border-radius:50%;
+  background:radial-gradient(circle,rgba(37,99,235,.12) 0%,transparent 65%);
+}
+.mesh-2{
+  bottom:-100px;left:-100px;width:500px;height:500px;border-radius:50%;
+  background:radial-gradient(circle,rgba(5,150,105,.08) 0%,transparent 65%);
+}
+
+/* TICKER */
+.ticker{overflow:hidden;border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);background:rgba(17,29,51,.6);padding:9px 0}
+.ticker-t{display:flex;white-space:nowrap;animation:ticker 28s linear infinite}
+.ti{
+  font-family:var(--ff-m);font-size:10.5px;color:var(--gray);
+  padding:0 2rem;border-right:1px solid var(--bd);letter-spacing:.5px;text-transform:uppercase;
+}
+.ti b{color:var(--blue3);font-weight:500}
+
+/* HERO */
+.hero{
+  position:relative;z-index:2;max-width:1240px;margin:0 auto;
+  padding:4rem 2.5rem 3rem;display:grid;grid-template-columns:1fr 420px;gap:3rem;align-items:center;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;margin-bottom:1.5rem;
+  font-family:var(--ff-m);font-size:11px;letter-spacing:1px;color:var(--blue3);
+  background:rgba(37,99,235,.1);border:1px solid rgba(59,130,246,.25);border-radius:20px;padding:5px 14px;
+}
+.hero-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--blue3);animation:pulse 2s ease infinite}
+h1.hh{
+  font-family:var(--ff-d);font-size:clamp(2.4rem,4vw,3.8rem);font-weight:800;
+  line-height:1.1;letter-spacing:-.5px;margin-bottom:1.4rem;
+}
+h1.hh .hl{color:var(--blue3)}
+h1.hh .hl2{color:var(--emer3)}
+.hero-p{font-size:15px;line-height:1.8;color:var(--gray);max-width:480px;margin-bottom:2rem}
+.hero-p strong{color:var(--white);font-weight:600}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn-primary{
+  font-family:var(--ff-d);font-weight:700;font-size:14px;
+  background:var(--blue);color:#fff;border:none;padding:12px 26px;
+  border-radius:8px;cursor:pointer;transition:all .2s;letter-spacing:.1px;
+}
+.btn-primary:hover{background:var(--blue2);transform:translateY(-1px)}
+.btn-outline{
+  font-family:var(--ff-b);font-weight:500;font-size:14px;
+  background:none;color:var(--gray);border:1px solid var(--bd2);
+  padding:11px 22px;border-radius:8px;cursor:pointer;transition:all .2s;
+}
+.btn-outline:hover{color:var(--white);border-color:var(--blue3)}
+
+/* TRUST ROW */
+.trust{display:flex;align-items:center;gap:12px;margin-top:1.5rem;font-size:12.5px;color:var(--gray2)}
+.ta{display:flex}
+.ta-av{width:26px;height:26px;border-radius:50%;border:2px solid var(--navy2);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;margin-left:-6px}
+.ta-av:first-child{margin-left:0}
+
+/* HERO RIGHT — LIVE CARDS */
+.hero-cards{display:flex;flex-direction:column;gap:12px}
+.hc{
+  background:var(--navy2);border:1px solid var(--bd2);border-radius:14px;
+  padding:1.2rem 1.4rem;transition:transform .3s,border-color .3s;
+  position:relative;overflow:hidden;
+}
+.hc::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:14px 0 0 14px}
+.hc:hover{transform:translateX(-4px);border-color:var(--bd2)}
+.hc.alert::before{background:var(--amb2)}
+.hc.success::before{background:var(--emer2)}
+.hc.info::before{background:var(--blue3)}
+.hc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem}
+.hc-badge{font-family:var(--ff-m);font-size:10px;font-weight:500;padding:2px 9px;border-radius:20px}
+.hc-badge.alert{background:rgba(217,119,6,.15);color:var(--amb2)}
+.hc-badge.success{background:rgba(5,150,105,.15);color:var(--emer2)}
+.hc-badge.info{background:rgba(37,99,235,.15);color:var(--blue3)}
+.hc-time{font-family:var(--ff-m);font-size:10px;color:var(--gray2)}
+.hc-val{font-family:var(--ff-d);font-size:1.2rem;font-weight:700;color:var(--white);margin-bottom:3px}
+.hc-sub{font-size:12px;color:var(--gray);line-height:1.5}
+.hc-bar{height:3px;border-radius:2px;background:var(--gray3);margin-top:10px;overflow:hidden}
+.hc-fill{height:100%;border-radius:2px}
+
+/* STATS */
+.stats-band{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);
+  background:var(--navy2);position:relative;z-index:2;
+}
+.sb{padding:1.5rem 2rem;border-right:1px solid var(--bd);transition:background .2s}
+.sb:last-child{border-right:none}
+.sb:hover{background:var(--slate)}
+.sb-n{font-family:var(--ff-d);font-size:2rem;font-weight:800;letter-spacing:-.5px;line-height:1;margin-bottom:4px}
+.sb-l{font-size:12px;color:var(--gray);font-weight:500}
+
+/* PARTNERS */
+.partners-sec{position:relative;z-index:2;padding:2.5rem 2.5rem;max-width:1240px;margin:0 auto}
+.section-label{
+  font-family:var(--ff-m);font-size:10.5px;text-transform:uppercase;letter-spacing:1.5px;
+  color:var(--gray2);margin-bottom:1rem;display:flex;align-items:center;gap:10px;
+}
+.section-label::before{content:'';width:14px;height:1.5px;background:var(--blue)}
+.p-chips{display:flex;gap:8px;flex-wrap:wrap}
+.pchip{
+  font-size:13px;font-weight:500;background:var(--navy2);border:1px solid var(--bd);
+  border-radius:8px;padding:6px 16px;transition:all .2s;color:var(--gray);cursor:default;
+}
+.pchip:hover{border-color:var(--blue);color:var(--blue3);background:rgba(37,99,235,.08)}
+
+/* FEATURES */
+.feat-sec{padding:3rem 2.5rem 4rem;max-width:1240px;margin:0 auto;position:relative;z-index:2}
+.sec-head{margin-bottom:2.5rem}
+.sec-h{font-family:var(--ff-d);font-size:clamp(1.8rem,3vw,2.6rem);font-weight:800;letter-spacing:-.3px;margin-bottom:.5rem}
+.sec-h span{color:var(--blue3)}
+.sec-sub{font-size:14px;color:var(--gray);max-width:440px;line-height:1.7}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.fc{
+  background:var(--navy2);border:1px solid var(--bd);border-radius:14px;padding:1.6rem;
+  transition:all .3s;position:relative;overflow:hidden;
+}
+.fc:hover{border-color:var(--blue);transform:translateY(-4px);background:var(--slate)}
+.fc-bar{position:absolute;bottom:0;left:0;right:0;height:2px;transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,1,.3,1)}
+.fc:hover .fc-bar{transform:scaleX(1)}
+.fc-num{font-family:var(--ff-m);font-size:10px;color:var(--gray2);letter-spacing:1px;margin-bottom:1rem}
+.fc-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:1rem;border:1px solid var(--bd)}
+.fc h4{font-family:var(--ff-d);font-size:.95rem;font-weight:700;margin-bottom:6px}
+.fc p{font-size:13px;color:var(--gray);line-height:1.7}
+
+/* ══════════════════════════════
+   REGISTER
+══════════════════════════════ */
+#p-reg{background:var(--navy)}
+.reg-wrap{
+  max-width:1080px;margin:0 auto;padding:3rem 2.5rem 4rem;
+  display:grid;grid-template-columns:1fr 460px;gap:4rem;align-items:start;position:relative;z-index:2;
+}
+.reg-info h2{font-family:var(--ff-d);font-size:clamp(2rem,3.5vw,3.2rem);font-weight:800;letter-spacing:-.3px;line-height:1.1;margin-bottom:1.2rem}
+.reg-info h2 em{color:var(--blue3);font-style:normal}
+.reg-info p{font-size:14px;color:var(--gray);line-height:1.8;max-width:400px;margin-bottom:1.8rem}
+.benefit-list{display:flex;flex-direction:column;gap:0;border:1px solid var(--bd);border-radius:12px;overflow:hidden;margin-bottom:1.8rem}
+.bl-row{display:flex;align-items:flex-start;gap:14px;padding:14px 18px;border-bottom:1px solid var(--bd);transition:background .2s}
+.bl-row:last-child{border-bottom:none}
+.bl-row:hover{background:var(--navy2)}
+.bl-n{width:24px;height:24px;border-radius:6px;background:rgba(37,99,235,.15);color:var(--blue3);font-family:var(--ff-m);font-size:11px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.bl-body h5{font-size:13px;font-weight:600;color:var(--white);margin-bottom:3px}
+.bl-body p{font-size:12px;color:var(--gray)}
+.price-show{display:inline-flex;align-items:baseline;gap:5px;background:rgba(5,150,105,.08);border:1px solid rgba(16,185,129,.2);border-radius:12px;padding:16px 20px}
+.ps-amt{font-family:var(--ff-d);font-size:3rem;font-weight:800;color:var(--emer2);letter-spacing:-1px;line-height:1}
+.ps-sub{font-size:13px;color:rgba(16,185,129,.7);line-height:1.5}
+
+/* FORM CARD */
+.form-card{background:var(--navy2);border:1px solid var(--bd2);border-radius:16px;padding:2.2rem;position:sticky;top:80px}
+.form-card h3{font-family:var(--ff-d);font-size:1.4rem;font-weight:800;margin-bottom:3px}
+.form-card .fsub{font-size:12px;color:var(--gray);margin-bottom:1.8rem}
+.steps{display:flex;align-items:center;margin-bottom:1.8rem}
+.step{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--ff-m);font-size:11px;font-weight:500;flex-shrink:0;transition:all .3s}
+.step.done{background:var(--emer2);color:#fff}
+.step.active{background:var(--blue);color:#fff}
+.step.idle{background:var(--gray3);color:var(--gray);border:1px solid var(--bd)}
+.sline{flex:1;height:1px;background:var(--bd)}
+.sline.done{background:var(--emer2)}
+.fg{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+.fg label{font-family:var(--ff-m);font-size:9.5px;text-transform:uppercase;letter-spacing:1px;color:var(--gray)}
+.fg input,.fg select{
+  background:var(--navy);border:1px solid var(--bd);border-radius:8px;
+  padding:10px 13px;color:var(--white);font-family:var(--ff-b);font-size:13px;outline:none;transition:all .2s;
+}
+.fg input::placeholder{color:var(--gray2)}
+.fg input:focus,.fg select:focus{border-color:var(--blue);background:rgba(37,99,235,.05)}
+.fg select option{background:var(--navy2);color:var(--white)}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.plan-trio{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.ptile{border:1px solid var(--bd);border-radius:8px;padding:12px 8px;text-align:center;cursor:pointer;transition:all .2s;background:var(--navy)}
+.ptile:hover{border-color:var(--blue)}
+.ptile.sel{border-color:var(--blue);background:rgba(37,99,235,.1)}
+.ptile .pn{font-family:var(--ff-d);font-size:13px;font-weight:700}
+.ptile .pp{font-family:var(--ff-m);font-size:10px;color:var(--emer2);margin-top:3px}
+.btn-submit{
+  width:100%;padding:13px;border-radius:8px;font-family:var(--ff-d);font-weight:700;font-size:14px;
+  background:var(--blue);color:#fff;border:none;cursor:pointer;transition:all .2s;
+}
+.btn-submit:hover{background:var(--blue2);transform:translateY(-1px)}
+.fterms{font-size:11px;color:var(--gray2);text-align:center;margin-top:12px}
+
+/* ══════════════════════════════
+   DASHBOARD
+══════════════════════════════ */
+#p-dash{background:var(--navy);display:none}
+#p-dash.on{display:flex}
+.sidebar{
+  width:220px;flex-shrink:0;background:var(--navy2);border-right:1px solid var(--bd);
+  padding:72px 0 1.5rem;display:flex;flex-direction:column;min-height:100vh;
+  position:sticky;top:0;height:100vh;
+}
+.sb-prof{padding:1.2rem 1.2rem 1rem;border-bottom:1px solid var(--bd);margin-bottom:8px;text-align:center}
+.sb-av{
+  width:52px;height:52px;border-radius:14px;margin:0 auto 10px;
+  background:linear-gradient(135deg,#1d4ed8,#0d9488);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--ff-d);font-weight:800;font-size:16px;letter-spacing:-.5px;
+  color:#fff;border:1px solid rgba(255,255,255,.15);
+}
+.sb-name{font-family:var(--ff-d);font-size:14px;font-weight:700}
+.sb-meta{font-size:11px;color:var(--gray);margin-top:2px}
+.sb-badge{
+  display:inline-flex;align-items:center;gap:5px;margin-top:6px;
+  font-family:var(--ff-m);font-size:9.5px;color:var(--emer2);
+  background:rgba(5,150,105,.12);border:1px solid rgba(16,185,129,.25);border-radius:20px;padding:2px 10px;
+}
+.sb-badge::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--emer2);animation:pulse 2s ease infinite}
+.sb-nav{padding:0 8px;flex:1}
+.si{
+  display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:8px;
+  font-size:13px;font-weight:500;color:var(--gray);cursor:pointer;transition:all .15s;margin-bottom:2px;
+}
+.si:hover{color:var(--white);background:var(--gray3)}
+.si.on{color:var(--white);background:rgba(37,99,235,.15)}
+.si.on .si-ico{color:var(--blue3)}
+.si-ico{font-size:15px}
+.sb-foot{padding:1rem 8px 0;border-top:1px solid var(--bd)}
+
+.dash-body{flex:1;padding:1.5rem 1.8rem;overflow:auto}
+
+/* ALERT */
+.alert-bar{
+  display:flex;align-items:center;gap:14px;padding:13px 18px;
+  background:rgba(217,119,6,.08);border:1px solid rgba(245,158,11,.25);
+  border-left:3px solid var(--amb2);border-radius:10px;margin-bottom:1.4rem;flex-wrap:wrap;gap:10px;
+}
+.alert-ico{font-size:22px;flex-shrink:0}
+.alert-body{flex:1}
+.alert-title{font-family:var(--ff-d);font-size:14px;font-weight:700;color:var(--amb2)}
+.alert-sub{font-size:11.5px;color:var(--gray);margin-top:2px;font-family:var(--ff-m)}
+.alert-btn{
+  font-family:var(--ff-b);font-size:12px;font-weight:600;color:var(--navy);
+  background:var(--amb2);border:none;padding:7px 16px;border-radius:6px;cursor:pointer;flex-shrink:0;
+}
+
+/* METRICS */
+.m4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:1.3rem}
+.mc{background:var(--navy2);border:1px solid var(--bd);border-radius:12px;padding:1.2rem;transition:border-color .2s}
+.mc:hover{border-color:var(--bd2)}
+.mc-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:.6rem}
+.mc-lbl{font-family:var(--ff-m);font-size:10px;text-transform:uppercase;letter-spacing:.8px;color:var(--gray)}
+.mc-ico{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px}
+.mc-val{font-family:var(--ff-d);font-size:1.8rem;font-weight:800;letter-spacing:-.5px;line-height:1}
+.mc-delta{font-size:11px;margin-top:5px;font-weight:500}
+.up{color:var(--emer2)}.dn{color:var(--red2)}.nu{color:var(--gray)}
+
+/* CHART ROW */
+.cr{display:grid;grid-template-columns:1.8fr 1fr;gap:12px;margin-bottom:1.3rem}
+.cc{background:var(--navy2);border:1px solid var(--bd);border-radius:12px;padding:1.3rem}
+.cc-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.1rem}
+.cc-title{font-family:var(--ff-d);font-size:14px;font-weight:700}
+.cc-sub{font-family:var(--ff-m);font-size:10px;color:var(--gray);text-transform:uppercase;letter-spacing:.5px}
+.legend-row{display:flex;gap:14px;margin-top:10px}
+.leg{display:flex;align-items:center;gap:6px;font-family:var(--ff-m);font-size:10px;color:var(--gray)}
+.leg-dot{width:24px;height:2px;border-radius:2px;display:inline-block}
+
+/* BOTTOM */
+.db{display:grid;grid-template-columns:1.3fr 1fr;gap:12px}
+.tx-t{width:100%;border-collapse:collapse}
+.tx-t th{font-family:var(--ff-m);font-size:10px;text-transform:uppercase;letter-spacing:.7px;color:var(--gray);padding:6px 10px;text-align:left}
+.tx-t td{font-size:12.5px;padding:9px 10px;border-top:1px solid var(--bd)}
+.tba{font-family:var(--ff-m);font-size:9.5px;padding:3px 9px;border-radius:6px;font-weight:500}
+.tba.ok{background:rgba(5,150,105,.12);color:var(--emer2)}
+.tba.wait{background:rgba(217,119,6,.12);color:var(--amb2)}
+.tba.auto{background:rgba(37,99,235,.12);color:var(--blue3)}
+.cov-row{display:flex;justify-content:space-between;font-size:12.5px;padding:8px 0;border-bottom:1px solid var(--bd)}
+.cov-row:last-of-type{border-bottom:none}
+.ck{color:var(--gray)}.cv{font-weight:600}
+.prog{height:5px;border-radius:3px;background:var(--gray3);margin:10px 0 4px;overflow:hidden}
+.prog-f{height:100%;background:linear-gradient(90deg,var(--blue),var(--emer2));border-radius:3px}
+.pl{display:flex;justify-content:space-between;font-family:var(--ff-m);font-size:10px;color:var(--gray)}
+
+/* ══════════════════════════════
+   PLANS
+══════════════════════════════ */
+#p-plans{background:var(--navy)}
+.plans-wrap{max-width:1200px;margin:0 auto;padding:3rem 2.5rem 4rem;position:relative;z-index:2}
+.plans-head{margin-bottom:2.5rem}
+.ph-tag{font-family:var(--ff-m);font-size:10.5px;text-transform:uppercase;letter-spacing:1.5px;color:var(--blue3);margin-bottom:.8rem;display:flex;align-items:center;gap:10px}
+.ph-tag::before{content:'';width:14px;height:1.5px;background:var(--blue)}
+.ph-h{font-family:var(--ff-d);font-size:clamp(2rem,4vw,3.2rem);font-weight:800;letter-spacing:-.3px;margin-bottom:.6rem}
+.ph-h span{color:var(--blue3)}
+.ph-p{font-size:14px;color:var(--gray);max-width:460px;line-height:1.7}
+
+/* DISRUPTION TAGS */
+.dis-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:2rem}
+.dis{
+  display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:500;
+  background:var(--navy2);border:1px solid var(--bd);border-radius:8px;padding:7px 14px;
+  color:var(--gray);transition:all .2s;
+}
+.dis:hover{border-color:var(--blue);color:var(--blue3);background:rgba(37,99,235,.08)}
+
+/* TOGGLE */
+.seg{display:flex;background:var(--navy2);border:1px solid var(--bd);border-radius:8px;padding:3px;width:fit-content;margin-bottom:2rem}
+.seg-b{font-family:var(--ff-b);font-size:13px;font-weight:500;padding:7px 20px;border-radius:6px;border:none;background:none;color:var(--gray);cursor:pointer;transition:all .2s}
+.seg-b.on{background:var(--blue);color:#fff}
+
+/* PLAN CARDS */
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pcard{
+  background:var(--navy2);border:1px solid var(--bd);border-radius:14px;
+  padding:1.8rem;position:relative;transition:all .3s;overflow:hidden;
+}
+.pcard:hover{transform:translateY(-6px);border-color:var(--blue)}
+.pcard.hot{border-color:rgba(37,99,235,.4);background:rgba(37,99,235,.05)}
+.pop-tag{
+  position:absolute;top:0;left:50%;transform:translateX(-50%);
+  font-family:var(--ff-m);font-size:9.5px;letter-spacing:1px;text-transform:uppercase;
+  background:var(--blue);color:#fff;padding:4px 18px;border-radius:0 0 10px 10px;
+}
+.pc-dur{display:flex;gap:6px;margin-bottom:1rem}
+.pcd{font-family:var(--ff-m);font-size:9.5px;text-transform:uppercase;letter-spacing:.8px;padding:3px 10px;border-radius:6px;border:1px solid var(--bd);color:var(--gray);cursor:pointer;transition:all .15s}
+.pcd.on{border-color:var(--blue);color:var(--blue3);background:rgba(37,99,235,.08)}
+.pc-tier{font-family:var(--ff-m);font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:var(--gray);margin-bottom:5px}
+.pc-price{font-family:var(--ff-d);font-size:2.8rem;font-weight:800;letter-spacing:-.5px;line-height:1;margin-bottom:3px}
+.pc-cov{font-size:12px;color:var(--gray);margin-bottom:10px;font-family:var(--ff-m)}
+.pc-stars{color:var(--amb2);font-size:12px;letter-spacing:1.5px;margin-bottom:12px}
+.pc-ul{list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:1.6rem}
+.pc-ul li{font-size:12.5px;color:rgba(248,250,255,.75);display:flex;align-items:center;gap:9px}
+.fy{width:16px;height:16px;border-radius:50%;background:rgba(5,150,105,.15);color:var(--emer2);font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.fn{width:16px;height:16px;border-radius:50%;background:rgba(220,38,38,.1);color:var(--red2);font-size:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.no{color:var(--gray2)}
+.pc-btn{width:100%;padding:12px;border-radius:8px;font-family:var(--ff-d);font-weight:700;font-size:14px;cursor:pointer;border:none;transition:all .2s}
+.pc-pri{background:var(--blue);color:#fff}
+.pc-pri:hover{background:var(--blue2);transform:translateY(-1px)}
+.pc-sec{background:var(--gray3);color:var(--white);border:1px solid var(--bd2)}
+.pc-sec:hover{border-color:var(--blue3);color:var(--blue3)}
+
+/* PREM GRID */
+.pdg{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:1.8rem}
+.pdc{background:var(--navy2);border:1px solid var(--bd);border-radius:10px;padding:14px 10px;text-align:center;cursor:pointer;transition:all .2s}
+.pdc:hover{border-color:var(--blue);transform:translateY(-2px)}
+.pdc.top{border-color:rgba(37,99,235,.4);background:rgba(37,99,235,.07)}
+.pd-d{font-family:var(--ff-m);font-size:9px;text-transform:uppercase;letter-spacing:.8px;color:var(--gray);margin-bottom:5px}
+.pd-a{font-family:var(--ff-d);font-size:1.25rem;font-weight:800}
+.pd-c{font-size:11px;color:var(--gray);margin-top:3px}
+.pd-b{height:3px;border-radius:2px;margin-top:7px;background:var(--blue);opacity:.35}
+
+/* ══════════════════════════════
+   PLAN DETAILS
+══════════════════════════════ */
+#p-detail{background:var(--navy)}
+.det-wrap{max-width:1160px;margin:0 auto;padding:3rem 2.5rem 4rem;position:relative;z-index:2}
+.det-head{margin-bottom:2rem}
+.det-head h2{font-family:var(--ff-d);font-size:clamp(2rem,4vw,3rem);font-weight:800;letter-spacing:-.3px;margin-bottom:5px}
+.det-head h2 em{color:var(--blue3);font-style:normal}
+.det-head p{font-family:var(--ff-m);font-size:11.5px;color:var(--gray);text-transform:uppercase;letter-spacing:.8px}
+
+/* RISK CARD */
+.risk-card{
+  background:var(--navy2);border:1px solid rgba(37,99,235,.3);border-radius:14px;
+  padding:1.8rem;display:flex;align-items:center;gap:2rem;margin-bottom:1.5rem;flex-wrap:wrap;
+  border-left:3px solid var(--blue3);
+}
+.rg-wrap{position:relative;width:100px;height:100px;flex-shrink:0}
+.rg-wrap svg{width:100%;height:100%}
+.rg-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.rg-num{font-family:var(--ff-d);font-size:2rem;font-weight:800;color:var(--emer2);line-height:1;letter-spacing:-.5px}
+.rg-lbl{font-family:var(--ff-m);font-size:8.5px;text-transform:uppercase;letter-spacing:1px;color:var(--gray)}
+.risk-info h4{font-family:var(--ff-d);font-size:1rem;font-weight:700;margin-bottom:5px}
+.risk-info p{font-size:13px;color:var(--gray);line-height:1.7;max-width:500px}
+.risk-tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.rt{font-family:var(--ff-m);font-size:9.5px;padding:3px 11px;border-radius:6px;font-weight:500}
+.rt.g{background:rgba(5,150,105,.12);color:var(--emer2);border:1px solid rgba(16,185,129,.2)}
+.rt.w{background:rgba(217,119,6,.12);color:var(--amb2);border:1px solid rgba(245,158,11,.2)}
+
+.det-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.dcard{background:var(--navy2);border:1px solid var(--bd);border-radius:14px;padding:1.6rem}
+.dcard h3{font-family:var(--ff-d);font-size:14px;font-weight:700;padding-bottom:12px;border-bottom:1px solid var(--bd);margin-bottom:4px}
+.dr{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;padding:8px 0;border-bottom:1px solid rgba(248,250,255,.04);gap:1rem}
+.dr:last-child{border-bottom:none}
+.dk{color:var(--gray);font-family:var(--ff-m);font-size:10px;text-transform:uppercase;letter-spacing:.5px}
+.dv{font-weight:600;text-align:right}
+.dv.cy{color:var(--blue3)}.dv.gn{color:var(--emer2)}.dv.or{color:var(--amb2)}
+.tc-body{font-size:12.5px;color:var(--gray);line-height:1.85;padding-top:10px}
+.tc-body strong{color:rgba(248,250,255,.85)}
+.rat-area{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;padding-top:12px}
+.rnum{font-family:var(--ff-d);font-size:3rem;font-weight:800;color:var(--amb2);letter-spacing:-2px;line-height:1}
+.rstars{display:flex;gap:3px;margin-top:3px}
+.rstars .sf{color:var(--amb2);font-size:17px}
+.rstars .se{color:var(--gray2);font-size:17px}
+.rcnt{font-family:var(--ff-m);font-size:9.5px;color:var(--gray);margin-top:4px;text-transform:uppercase;letter-spacing:.8px}
+.help-btn{
+  font-family:var(--ff-b);font-size:13px;font-weight:600;
+  background:rgba(37,99,235,.12);color:var(--blue3);border:1px solid rgba(37,99,235,.3);
+  padding:10px 20px;border-radius:8px;cursor:pointer;transition:all .2s;
+}
+.help-btn:hover{background:rgba(37,99,235,.2);border-color:var(--blue3)}
+
+/* TOAST */
+.toast{
+  position:fixed;bottom:24px;right:24px;z-index:600;
+  background:var(--navy2);border:1px solid rgba(5,150,105,.4);border-left:3px solid var(--emer2);
+  border-radius:12px;padding:14px 18px;display:flex;align-items:center;gap:12px;
+  box-shadow:0 16px 48px rgba(0,0,0,.4);
+  transform:translateY(100px);opacity:0;transition:all .4s cubic-bezier(.2,1,.3,1);max-width:310px;
+}
+.toast.show{transform:translateY(0);opacity:1}
+.toast-ico{font-size:20px}
+.toast-t{font-family:var(--ff-d);font-size:14px;font-weight:700;color:var(--emer2)}
+.toast-s{font-size:11.5px;color:var(--gray);margin-top:2px}
+
+/* FOOTER NAV — bottom hackathon branding */
+.hack-banner{
+  background:var(--navy2);border-top:1px solid var(--bd);
+  padding:.75rem 2.5rem;display:flex;align-items:center;justify-content:space-between;
+  font-family:var(--ff-m);font-size:10.5px;color:var(--gray);position:relative;z-index:2;
+  flex-wrap:wrap;gap:8px;
+}
+.hack-banner b{color:var(--blue3)}
+
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr}.hero-cards{display:none}
+  .reg-wrap{grid-template-columns:1fr}.reg-info{display:none}
+  .feat-grid,.pgrid{grid-template-columns:1fr 1fr}
+  .m4{grid-template-columns:1fr 1fr}
+  .cr,.db,.det-grid{grid-template-columns:1fr}
+  .sidebar{display:none}
+  #p-dash.on{flex-direction:column}
+  .pdg{grid-template-columns:repeat(3,1fr)}
+  .stats-band{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <div class="toast-ico">✅</div>
+  <div><div class="toast-t">Auto-Claim Triggered</div><div class="toast-s">Rain 52mm · ₹1,200 queued to UPI in 18 min</div></div>
+</div>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <div class="nav-brand" onclick="go('home')">
+    <div class="nav-logo-box">
+      <svg viewBox="0 0 24 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 1.5L22 5.5v9.5Q12 25.5 2 15V5.5Z" fill="white" opacity=".15"/>
+        <path d="M12 1.5L22 5.5v9.5Q12 25.5 2 15V5.5Z" fill="url(#lg)" opacity=".9"/>
+        <path d="M8 13.5l2.5 2.5 5.5-5.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="12" y="26" text-anchor="middle" font-size="5" fill="white" opacity=".5" font-family="monospace" letter-spacing="1">AI</text>
+        <defs>
+          <linearGradient id="lg" x1="2" y1="1.5" x2="22" y2="25.5" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#60a5fa"/>
+            <stop offset="100%" stop-color="#34d399"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+    <div class="nav-brand-stack">
+      <div class="nav-brand-name">Gig<span>Shield</span></div>
+      <div class="nav-brand-tag">Income Protection</div>
+    </div>
+  </div>
+  <div class="nav-center">
+    <button class="nb on" id="n-home" onclick="go('home')">Home</button>
+    <button class="nb" id="n-reg" onclick="go('reg')">Register</button>
+    <button class="nb" id="n-dash" onclick="go('dash')">Dashboard</button>
+    <button class="nb" id="n-plans" onclick="go('plans')">Plans</button>
+    <button class="nb" id="n-detail" onclick="go('detail')">Plan Details</button>
+  </div>
+  <div class="nav-right">
+    <div class="live-indicator"><div class="live-dot"></div>Live Monitoring</div>
+    <div class="nav-av" style="background:linear-gradient(135deg,#1d4ed8,#0d9488);font-size:11px;letter-spacing:-.3px">TS</div>
+  </div>
+</nav>
+
+<!-- ══════════ HOME ══════════ -->
+<div class="page on" id="p-home">
+  <div class="mesh mesh-1"></div>
+  <div class="mesh mesh-2"></div>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="ticker-t">
+      <div class="ti"><b>Zomato</b> Partners</div><div class="ti"><b>Swiggy</b> Riders</div><div class="ti"><b>Amazon</b> Flex</div><div class="ti"><b>Zepto</b> Network</div><div class="ti"><b>Blinkit</b> Agents</div><div class="ti"><b>Dunzo</b> Partners</div><div class="ti"><b>IMD</b> Weather API</div><div class="ti"><b>CPCB</b> AQI Data</div><div class="ti"><b>UPI</b> Instant Payout</div><div class="ti"><b>AI</b> Risk Engine</div><div class="ti"><b>GPS</b> Fraud Shield</div><div class="ti">Guidewire <b>DEVTrails 2026</b></div>
+      <div class="ti"><b>Zomato</b> Partners</div><div class="ti"><b>Swiggy</b> Riders</div><div class="ti"><b>Amazon</b> Flex</div><div class="ti"><b>Zepto</b> Network</div><div class="ti"><b>Blinkit</b> Agents</div><div class="ti"><b>Dunzo</b> Partners</div><div class="ti"><b>IMD</b> Weather API</div><div class="ti"><b>CPCB</b> AQI Data</div><div class="ti"><b>UPI</b> Instant Payout</div><div class="ti"><b>AI</b> Risk Engine</div><div class="ti"><b>GPS</b> Fraud Shield</div><div class="ti">Guidewire <b>DEVTrails 2026</b></div>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div>
+      <div class="hero-badge fu">Guidewire DEVTrails 2026 — Team RiskResolvers</div>
+      <h1 class="hh fu1">Guarding Your Assets,<br><span class="hl">Protecting</span> Your <span class="hl2">Future.</span></h1>
+      <p class="hero-p fu2">India's first AI-powered <strong>parametric income protection</strong> for gig delivery workers. When extreme weather, curfews or AQI pollution halts your deliveries — we detect it, verify it, and <strong>pay you instantly via UPI.</strong></p>
+      <div class="btn-row fu3">
+        <button class="btn-primary" onclick="go('reg')">Get Protected →</button>
+        <button class="btn-outline" onclick="go('plans')">View Plans</button>
+      </div>
+      <div class="trust fu4">
+        <div class="ta">
+          <div class="ta-av" style="background:rgba(37,99,235,.3);color:var(--blue3)">R</div>
+          <div class="ta-av" style="background:rgba(5,150,105,.3);color:var(--emer2)">A</div>
+          <div class="ta-av" style="background:rgba(217,119,6,.3);color:var(--amb2)">P</div>
+          <div class="ta-av" style="background:rgba(37,99,235,.2);color:var(--blue3)">S</div>
+        </div>
+        <span>Trusted by <strong style="color:var(--white)">3.2 lakh+</strong> delivery partners across India</span>
+      </div>
+    </div>
+    <div class="hero-cards fu2">
+      <div class="hc alert" style="animation:floatA 6s ease-in-out infinite">
+        <div class="hc-top"><span class="hc-badge alert">⚠ Live Alert</span><span class="hc-time" id="ltime">--:--:--</span></div>
+        <div class="hc-val">Heavy Rain — Chennai</div>
+        <div class="hc-sub">AQI 187 · Rainfall 42mm · Wind 28 km/h · Threshold 50mm</div>
+        <div class="hc-bar"><div class="hc-fill" style="width:84%;background:linear-gradient(90deg,var(--blue2),var(--amb2))"></div></div>
+      </div>
+      <div class="hc success" style="animation:floatB 7s ease-in-out infinite">
+        <div class="hc-top"><span class="hc-badge success">✓ Auto-Claim Paid</span><span class="hc-time">18 min ago</span></div>
+        <div class="hc-val" style="color:var(--emer2)">₹1,200 via UPI</div>
+        <div class="hc-sub">Thirsyanth · Zomato · Heavy rain trigger · T. Nagar, Chennai</div>
+        <div class="hc-bar"><div class="hc-fill" style="width:100%;background:var(--emer2)"></div></div>
+      </div>
+      <div class="hc info" style="animation:floatA 8s ease-in-out infinite;animation-delay:1s">
+        <div class="hc-top"><span class="hc-badge info">AI Risk Score</span><span class="hc-time">Updated now</span></div>
+        <div class="hc-val" style="color:var(--blue3)">82 / 100 — Low Risk</div>
+        <div class="hc-sub">Premium reduced ₹10/week for your zone · Clean 8-month record</div>
+        <div class="hc-bar"><div class="hc-fill" style="width:82%;background:linear-gradient(90deg,var(--blue),var(--emer2))"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats-band fu3">
+    <div class="sb"><div class="sb-n" style="color:var(--blue3)" id="c1">0</div><div class="sb-l">Insurance schemes</div></div>
+    <div class="sb"><div class="sb-n" style="color:var(--emer2)" id="c2">₹0</div><div class="sb-l">Total claims paid</div></div>
+    <div class="sb"><div class="sb-n" style="color:var(--amb2)" id="c3">0%</div><div class="sb-l">Auto-payout rate</div></div>
+    <div class="sb"><div class="sb-n" style="color:var(--blue3)" id="c4">0</div><div class="sb-l">Workers protected</div></div>
+  </div>
+
+  <div class="partners-sec fu4">
+    <div class="section-label">Delivery platform partners</div>
+    <div class="p-chips">
+      <div class="pchip">🍔 Zomato</div><div class="pchip">🛵 Swiggy</div><div class="pchip">📦 Amazon Flex</div>
+      <div class="pchip">⚡ Zepto</div><div class="pchip">🥦 Blinkit</div><div class="pchip">🚲 Dunzo</div><div class="pchip">🏪 Flipkart</div>
+    </div>
+  </div>
+
+  <div class="feat-sec">
+    <div class="sec-head fu1">
+      <div class="section-label">Why GigShield</div>
+      <div class="sec-h">Built for India's <span>Gig Economy</span></div>
+      <div class="sec-sub">Income-only coverage · weekly pricing · parametric automation · GPS fraud defense.</div>
+    </div>
+    <div class="feat-grid">
+      <div class="fc fu2"><div class="fc-bar" style="background:var(--blue)"></div><div class="fc-num">01 / 06</div><div class="fc-icon" style="background:rgba(37,99,235,.12)">🤖</div><h4>AI Risk Assessment</h4><p>Dynamic weekly premiums using hyper-local zone data, historical disruptions and your claim record. XGBoost model updates every week.</p></div>
+      <div class="fc fu3"><div class="fc-bar" style="background:var(--emer2)"></div><div class="fc-num">02 / 06</div><div class="fc-icon" style="background:rgba(5,150,105,.12)">⚡</div><h4>Instant Auto-Payout</h4><p>Parametric triggers fire when thresholds are crossed — no forms, no calls. Average 18-minute UPI transfer directly to your account.</p></div>
+      <div class="fc fu4"><div class="fc-bar" style="background:var(--blue3)"></div><div class="fc-num">03 / 06</div><div class="fc-icon" style="background:rgba(96,165,250,.1)">🛡️</div><h4>GPS Fraud Shield</h4><p>5-signal anti-spoofing defense: device motion, cell tower cross-validation, platform status, peer density and behavioral baseline analysis.</p></div>
+      <div class="fc fu3"><div class="fc-bar" style="background:var(--amb2)"></div><div class="fc-num">04 / 06</div><div class="fc-icon" style="background:rgba(217,119,6,.12)">📅</div><h4>Weekly Pricing</h4><p>₹29–₹99/week aligned to your earnings cycle. Activate Monday. Cancel anytime. No annual lock-in, no hidden fees, no paperwork.</p></div>
+      <div class="fc fu4"><div class="fc-bar" style="background:var(--blue)"></div><div class="fc-num">05 / 06</div><div class="fc-icon" style="background:rgba(37,99,235,.1)">🌧️</div><h4>Income-Only Cover</h4><p>Lost wages from heavy rain, AQI spikes, curfews and strikes. Strictly excludes health, vehicle repair — only your income matters.</p></div>
+      <div class="fc fu5"><div class="fc-bar" style="background:var(--emer2)"></div><div class="fc-num">06 / 06</div><div class="fc-icon" style="background:rgba(5,150,105,.1)">📊</div><h4>Live Dashboard</h4><p>Real-time earnings protection, disruption alerts, claim history and predictive AI risk scoring — full transparency always.</p></div>
+    </div>
+  </div>
+
+  <div class="hack-banner">
+    <span>GigShield · Team <b>RiskResolvers</b> · Guidewire <b>DEVTrails 2026</b> · Phase 1</span>
+    <span>Built for India's 15M+ gig delivery workers · Income protection · Weekly pricing · Parametric triggers</span>
+  </div>
+</div>
+
+<!-- ══════════ REGISTER ══════════ -->
+<div class="page" id="p-reg">
+  <div class="mesh mesh-1" style="opacity:.4"></div>
+  <div class="reg-wrap">
+    <div class="reg-info">
+      <div class="section-label fu">Start Coverage</div>
+      <h2 class="fu1">Activate your<br><em>income protection</em><br>in 2 minutes.</h2>
+      <p class="fu2">Weekly UPI deduction. Coverage starts same day. No contracts, no lock-in, no paperwork.</p>
+      <div class="benefit-list fu3">
+        <div class="bl-row"><div class="bl-n">01</div><div class="bl-body"><h5>Instant UPI Payout</h5><p>Auto-triggered when weather APIs detect your threshold. No forms needed.</p></div></div>
+        <div class="bl-row"><div class="bl-n">02</div><div class="bl-body"><h5>Zero Paperwork</h5><p>IMD + OpenWeather + GPS validates everything in real-time automatically.</p></div></div>
+        <div class="bl-row"><div class="bl-n">03</div><div class="bl-body"><h5>AI-Calculated Premium</h5><p>Your zone, platform and claim history determines your exact weekly rate.</p></div></div>
+        <div class="bl-row"><div class="bl-n">04</div><div class="bl-body"><h5>Cancel Anytime</h5><p>Week-to-week. No penalty. Works exactly like your weekly earnings cycle.</p></div></div>
+      </div>
+      <div class="price-show fu4">
+        <div class="ps-amt">₹29</div>
+        <div class="ps-sub">/ week · Basic Plan<br>Covers up to ₹1,500 income / week</div>
+      </div>
+    </div>
+
+    <div class="form-card fu2">
+      <h3>Create Account</h3>
+      <div class="fsub">Platform delivery partners only · RiskResolvers GigShield</div>
+      <div class="steps">
+        <div class="step done">✓</div><div class="sline done"></div>
+        <div class="step active">2</div><div class="sline"></div>
+        <div class="step idle">3</div>
+      </div>
+      <div class="frow">
+        <div class="fg"><label>Full Name</label><input type="text" placeholder="Thirsyanth"></div>
+        <div class="fg"><label>Phone Number</label><input type="tel" placeholder="+91 1234567890"></div>
+      </div>
+      <div class="fg">
+        <label>Delivery Platform</label>
+        <select><option value="">Select your platform</option><option>Zomato</option><option>Swiggy</option><option>Amazon Flex</option><option>Zepto</option><option>Blinkit</option><option>Dunzo</option><option>Flipkart</option></select>
+      </div>
+      <div class="frow">
+        <div class="fg"><label>City</label><input type="text" placeholder="Chennai"></div>
+        <div class="fg"><label>Pincode</label><input type="text" placeholder="600001"></div>
+      </div>
+      <div class="fg"><label>UPI ID (for instant payouts)</label><input type="text" placeholder="thirsyanth@upi"></div>
+      <div class="fg" style="margin-bottom:8px"><label>Choose Weekly Plan</label></div>
+      <div class="plan-trio">
+        <div class="ptile sel" onclick="selP(this)"><div class="pn">Basic</div><div class="pp">₹29/wk</div></div>
+        <div class="ptile" onclick="selP(this)"><div class="pn">Standard</div><div class="pp">₹59/wk</div></div>
+        <div class="ptile" onclick="selP(this)"><div class="pn">Premium</div><div class="pp">₹99/wk</div></div>
+      </div>
+      <button class="btn-submit" onclick="activate()">Activate Coverage →</button>
+      <div class="fterms">By registering you agree to our Terms of Service &amp; Privacy Policy</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ DASHBOARD ══════════ -->
+<div class="page" id="p-dash">
+  <div class="sidebar">
+    <div class="sb-prof">
+      <div class="sb-av" style="font-size:16px;letter-spacing:-.5px">TS</div>
+      <div class="sb-name">Thirsyanth</div>
+      <div class="sb-meta">Zomato · T. Nagar, Chennai</div>
+      <div class="sb-badge">Active Coverage</div>
+    </div>
+    <div class="sb-nav">
+      <div class="si on"><span class="si-ico">▪</span>Dashboard</div>
+      <div class="si" onclick="go('plans')"><span class="si-ico">▪</span>My Plan</div>
+      <div class="si" onclick="go('plans')"><span class="si-ico">▪</span>Claims</div>
+      <div class="si"><span class="si-ico">▪</span>Payments</div>
+      <div class="si"><span class="si-ico">▪</span>Alerts</div>
+      <div class="si" onclick="go('detail')"><span class="si-ico">▪</span>Documents</div>
+    </div>
+    <div class="sb-foot"><div class="si"><span class="si-ico">▪</span>Settings</div></div>
+  </div>
+  <div class="dash-body">
+    <div class="alert-bar fu">
+      <div class="alert-ico">⛈</div>
+      <div class="alert-body">
+        <div class="alert-title">Heavy Rain Alert — Chennai (42mm · Threshold 50mm)</div>
+        <div class="alert-sub">AQI 187 · Wind 28km/h · Auto-claim will trigger if rainfall exceeds 50mm threshold</div>
+      </div>
+      <button class="alert-btn" onclick="triggerClaim()">Simulate Trigger</button>
+    </div>
+    <div class="m4">
+      <div class="mc fu1"><div class="mc-top"><div class="mc-lbl">Income Protected</div><div class="mc-ico" style="background:rgba(5,150,105,.15);color:var(--emer2)">↑</div></div><div class="mc-val" style="color:var(--emer2)">₹14,200</div><div class="mc-delta up">↑ This month</div></div>
+      <div class="mc fu2"><div class="mc-top"><div class="mc-lbl">Claims Paid Out</div><div class="mc-ico" style="background:rgba(37,99,235,.15);color:var(--blue3)">✓</div></div><div class="mc-val" style="color:var(--blue3)">₹3,400</div><div class="mc-delta up">↑ 3 claims</div></div>
+      <div class="mc fu3"><div class="mc-top"><div class="mc-lbl">Weekly Premium</div><div class="mc-ico" style="background:rgba(217,119,6,.15);color:var(--amb2)">AI</div></div><div class="mc-val" style="color:var(--amb2)">₹59</div><div class="mc-delta nu">AI-optimised</div></div>
+      <div class="mc fu4"><div class="mc-top"><div class="mc-lbl">AI Risk Score</div><div class="mc-ico" style="background:rgba(5,150,105,.15);color:var(--emer2)">82</div></div><div class="mc-val" style="color:var(--emer2)">Low Risk</div><div class="mc-delta up">↑ Zone safe</div></div>
+    </div>
+    <div class="cr">
+      <div class="cc fu2">
+        <div class="cc-head"><div class="cc-title">Weekly Earnings vs Protected Income</div><div class="cc-sub">Last 8 weeks</div></div>
+        <div style="position:relative;height:185px"><canvas id="lc"></canvas></div>
+        <div class="legend-row"><span class="leg"><span class="leg-dot" style="background:var(--blue2)"></span>Earnings</span><span class="leg"><span class="leg-dot" style="background:var(--emer2);opacity:.8"></span>Protected</span></div>
+      </div>
+      <div class="cc fu3">
+        <div class="cc-head"><div class="cc-title">Disruption Mix</div></div>
+        <div style="position:relative;height:185px"><canvas id="dc"></canvas></div>
+      </div>
+    </div>
+    <div class="db">
+      <div class="cc fu3">
+        <div class="cc-head"><div class="cc-title">Transaction History</div><div class="cc-sub">March 2026</div></div>
+        <table class="tx-t">
+          <thead><tr><th>Date</th><th>Event</th><th>Amount</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td style="color:var(--gray)">Mar 15</td><td>Heavy Rain, Chennai</td><td style="color:var(--emer2);font-weight:600">+₹1,200</td><td><span class="tba ok">Paid</span></td></tr>
+            <tr><td style="color:var(--gray)">Mar 10</td><td>AQI Spike &gt;300</td><td style="color:var(--emer2);font-weight:600">+₹800</td><td><span class="tba ok">Paid</span></td></tr>
+            <tr><td style="color:var(--gray)">Mar 8</td><td>Weekly Premium</td><td style="color:var(--red2);font-weight:600">−₹59</td><td><span class="tba auto">Auto</span></td></tr>
+            <tr><td style="color:var(--gray)">Mar 3</td><td>Local Strike</td><td style="color:var(--amb2);font-weight:600">₹600</td><td><span class="tba wait">Pending</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cc fu4">
+        <div class="cc-head"><div class="cc-title">Active Coverage</div></div>
+        <div class="cov-row"><span class="ck">Plan</span><span class="cv" style="color:var(--blue3)">Standard Shield</span></div>
+        <div class="cov-row"><span class="ck">Active Since</span><span class="cv">Mar 1, 2026</span></div>
+        <div class="cov-row"><span class="ck">Renews</span><span class="cv" style="color:var(--amb2)">Mar 22 — 3 days</span></div>
+        <div class="cov-row"><span class="ck">Max Payout / week</span><span class="cv" style="color:var(--emer2)">₹3,000</span></div>
+        <div class="prog"><div class="prog-f" style="width:78%"></div></div>
+        <div class="pl"><span>₹0</span><span>₹2,340 used</span><span>₹3,000</span></div>
+        <button class="btn-primary" style="width:100%;margin-top:14px;padding:11px" onclick="go('plans')">Renew Plan →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PLANS ══════════ -->
+<div class="page" id="p-plans">
+  <div class="mesh mesh-1" style="opacity:.3"></div>
+  <div class="plans-wrap">
+    <div class="plans-head">
+      <div class="ph-tag fu">Income Protection Plans</div>
+      <div class="ph-h fu1">Choose Your <span>Weekly Plan</span></div>
+      <div class="ph-p fu2">Parametric-triggered. UPI-instant. Zero paperwork. Weekly pricing aligned to your earnings cycle.</div>
+    </div>
+    <div class="dis-row fu2">
+      <div class="dis">🌧️ Heavy Rain</div><div class="dis">🌡️ Extreme Heat</div>
+      <div class="dis">💨 AQI Pollution</div><div class="dis">🚫 Curfew / Strike</div>
+      <div class="dis">🌊 Flood Zones</div><div class="dis">⚡ Platform Outage</div>
+    </div>
+    <div class="seg fu2">
+      <button class="seg-b on" onclick="switchTab(this,'nrm')">Normal Plans</button>
+      <button class="seg-b" onclick="switchTab(this,'prm')">Premium Plans</button>
+    </div>
+    <div id="nrm">
+      <div class="pgrid">
+        <div class="pcard fu2">
+          <div class="pc-dur"><div class="pcd on">3 months</div><div class="pcd">6 months</div></div>
+          <div class="pc-tier">Starter</div>
+          <div class="pc-price">₹29 <sub style="font-size:14px;color:var(--gray);font-weight:400">/week</sub></div>
+          <div class="pc-cov">Coverage up to ₹1,500 / week</div>
+          <div class="pc-stars">★★★☆☆</div>
+          <ul class="pc-ul">
+            <li><div class="fy">✓</div>Heavy rain (&gt;30mm) trigger</li>
+            <li><div class="fy">✓</div>Flood zone coverage</li>
+            <li><div class="fy">✓</div>UPI instant payout</li>
+            <li><div class="fn">✕</div><span class="no">AQI pollution coverage</span></li>
+            <li><div class="fn">✕</div><span class="no">Curfew protection</span></li>
+          </ul>
+          <button class="pc-btn pc-sec" onclick="go('reg')">Get Started</button>
+        </div>
+        <div class="pcard hot fu3">
+          <div class="pop-tag">Most Popular</div>
+          <div class="pc-dur" style="margin-top:24px"><div class="pcd on">3 months</div><div class="pcd">6 months</div></div>
+          <div class="pc-tier">Standard</div>
+          <div class="pc-price" style="color:var(--blue3)">₹59 <sub style="font-size:14px;color:var(--gray);font-weight:400">/week</sub></div>
+          <div class="pc-cov">Coverage up to ₹3,000 / week</div>
+          <div class="pc-stars">★★★★☆</div>
+          <ul class="pc-ul">
+            <li><div class="fy">✓</div>All rain + flood triggers</li>
+            <li><div class="fy">✓</div>AQI &gt;200 pollution trigger</li>
+            <li><div class="fy">✓</div>Extreme heat (&gt;44°C)</li>
+            <li><div class="fy">✓</div>Curfew &amp; zone lockdowns</li>
+            <li><div class="fn">✕</div><span class="no">GPS fraud shield</span></li>
+          </ul>
+          <button class="pc-btn pc-pri" onclick="go('reg')">Activate Now →</button>
+        </div>
+        <div class="pcard fu4">
+          <div class="pc-dur"><div class="pcd on">3 months</div><div class="pcd">6 months</div></div>
+          <div class="pc-tier">Premium</div>
+          <div class="pc-price" style="color:var(--emer2)">₹99 <sub style="font-size:14px;color:var(--gray);font-weight:400">/week</sub></div>
+          <div class="pc-cov">Coverage up to ₹6,000 / week</div>
+          <div class="pc-stars">★★★★★</div>
+          <ul class="pc-ul">
+            <li><div class="fy">✓</div>All weather disruptions</li>
+            <li><div class="fy">✓</div>Full AQI + pollution cover</li>
+            <li><div class="fy">✓</div>Curfews, strikes &amp; closures</li>
+            <li><div class="fy">✓</div>GPS fraud shield included</li>
+            <li><div class="fy">✓</div>Priority 10-min processing</li>
+          </ul>
+          <button class="pc-btn pc-sec" onclick="go('reg')">Get Premium →</button>
+        </div>
+      </div>
+    </div>
+    <div id="prm" style="display:none">
+      <div style="margin-bottom:1.5rem">
+        <div class="section-label" style="margin-bottom:1rem">Choose coverage duration</div>
+        <div class="pdg">
+          <div class="pdc"><div class="pd-d">3 months</div><div class="pd-a">₹380</div><div class="pd-c">₹4,500/wk</div><div class="pd-b" style="width:40%"></div></div>
+          <div class="pdc top"><div class="pd-d">6 months</div><div class="pd-a" style="color:var(--blue3)">₹680</div><div class="pd-c">₹5,000/wk</div><div class="pd-b" style="width:65%"></div></div>
+          <div class="pdc"><div class="pd-d">9 months</div><div class="pd-a">₹950</div><div class="pd-c">₹5,500/wk</div><div class="pd-b" style="width:80%"></div></div>
+          <div class="pdc"><div class="pd-d">12 months</div><div class="pd-a">₹1,180</div><div class="pd-c">₹6,000/wk</div><div class="pd-b" style="width:92%"></div></div>
+          <div class="pdc" style="border-color:rgba(5,150,105,.35)"><div class="pd-d">18 months</div><div class="pd-a" style="color:var(--emer2)">₹1,600</div><div class="pd-c">₹7,200/wk</div><div class="pd-b" style="width:100%;background:var(--emer2)"></div></div>
+        </div>
+      </div>
+      <div style="max-width:360px;margin:0 auto">
+        <div class="pcard hot fu2">
+          <div class="pop-tag" style="background:var(--emer2)">Elite Plan</div>
+          <div class="pc-dur" style="margin-top:24px"><div class="pcd on">18 months</div></div>
+          <div class="pc-tier">Elite Coverage</div>
+          <div class="pc-price" style="color:var(--emer2)">₹7,200 <sub style="font-size:12px;color:var(--gray);font-weight:400">/week max</sub></div>
+          <div class="pc-cov">Best value · 18-month bundle</div>
+          <div class="pc-stars">★★★★★</div>
+          <ul class="pc-ul">
+            <li><div class="fy">✓</div>All 8 disruption triggers</li>
+            <li><div class="fy">✓</div>10-min claim auto-approval</li>
+            <li><div class="fy">✓</div>Predictive weather alerts</li>
+            <li><div class="fy">✓</div>GPS + AI fraud validation</li>
+            <li><div class="fy">✓</div>Annual earnings report</li>
+          </ul>
+          <button class="pc-btn pc-pri" onclick="go('detail')">View Full Details →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hack-banner"><span>Team <b>RiskResolvers</b> · Guidewire DEVTrails 2026</span><span>Income protection · ₹29–₹99/week · Parametric auto-payout</span></div>
+</div>
+
+<!-- ══════════ DETAILS ══════════ -->
+<div class="page" id="p-detail">
+  <div class="mesh mesh-2" style="opacity:.3"></div>
+  <div class="det-wrap">
+    <div class="det-head fu">
+      <h2>Normal Plan — <em>Full Details</em></h2>
+      <p>Standard Shield · ₹59 / week · Active since March 1, 2026</p>
+    </div>
+    <div class="risk-card fu1">
+      <div class="rg-wrap">
+        <svg viewBox="0 0 110 110">
+          <circle cx="55" cy="55" r="44" fill="none" stroke="rgba(248,250,255,.06)" stroke-width="11"/>
+          <circle cx="55" cy="55" r="44" fill="none" stroke="var(--emer2)" stroke-width="11" stroke-dasharray="225 52" stroke-dashoffset="30" stroke-linecap="round"/>
+        </svg>
+        <div class="rg-c"><div class="rg-num">82</div><div class="rg-lbl">Risk Score</div></div>
+      </div>
+      <div class="risk-info">
+        <h4>AI Assessment — Low Risk Zone ✓</h4>
+        <p>Zone: T. Nagar, Chennai. 8-month clean claim record and below-average flood history have reduced your weekly premium by ₹10 from the standard ₹69/week rate. Monsoon season is active — your zone is monitored hourly.</p>
+        <div class="risk-tags">
+          <div class="rt g">Low flood zone</div>
+          <div class="rt g">Clean 8-month history</div>
+          <div class="rt w">Monsoon season active</div>
+          <div class="rt w">AQI moderate — 187</div>
+        </div>
+      </div>
+    </div>
+    <div class="det-grid">
+      <div>
+        <div class="dcard fu2" style="margin-bottom:14px">
+          <h3>Plan Information</h3>
+          <div class="dr"><span class="dk">Plan Name</span><span class="dv cy">Standard Shield</span></div>
+          <div class="dr"><span class="dk">Weekly Premium</span><span class="dv">₹59 / week</span></div>
+          <div class="dr"><span class="dk">Coverage Period</span><span class="dv">3 months (renewable)</span></div>
+          <div class="dr"><span class="dk">Max Weekly Payout</span><span class="dv gn">₹3,000</span></div>
+          <div class="dr"><span class="dk">Payout Channel</span><span class="dv">Instant UPI / NEFT</span></div>
+          <div class="dr"><span class="dk">Avg Claim Speed</span><span class="dv cy">18 minutes</span></div>
+          <div class="dr"><span class="dk">Fraud Detection</span><span class="dv cy">5-Signal GPS + AI</span></div>
+          <div class="dr"><span class="dk">Status</span><span class="dv gn">● Active</span></div>
+        </div>
+        <div class="dcard fu3">
+          <h3>Parametric Triggers</h3>
+          <div class="dr"><span class="dk">Rainfall</span><span class="dv or">&gt;30mm in 3 hours</span></div>
+          <div class="dr"><span class="dk">Temperature</span><span class="dv or">&gt;44°C sustained</span></div>
+          <div class="dr"><span class="dk">Air Quality Index</span><span class="dv or">AQI &gt;200 for 4hrs</span></div>
+          <div class="dr"><span class="dk">Curfew / Strike</span><span class="dv or">Govt. notification</span></div>
+          <div class="dr"><span class="dk">Flood Level</span><span class="dv or">&gt;0.5m road flooding</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="dcard fu2" style="margin-bottom:14px">
+          <h3>Terms &amp; Conditions</h3>
+          <div class="tc-body">
+            This policy provides income protection for gig delivery workers. Coverage activates automatically when pre-defined parametric thresholds are crossed, verified against IMD, OpenWeather and CPCB data feeds using a multi-source consensus model.<br><br>
+            <strong>Key Exclusions:</strong> Health &amp; medical, vehicle repair, accident compensation, personal liability. Covers only verified income loss from registered parametric events.<br><br>
+            Claims auto-validated via GPS + cell tower cross-referencing + weather APIs. Disputes may be raised within 48 hours of any trigger via GigShield support.
+          </div>
+        </div>
+        <div class="dcard fu3">
+          <h3>Rating &amp; Support</h3>
+          <div class="tc-body" style="margin-bottom:1.2rem">Rated by 8,400+ active delivery partners. Average claim satisfaction 4.3 / 5. Typical UPI payout received within 22 minutes of parametric event confirmation.</div>
+          <div class="rat-area">
+            <div>
+              <div class="rnum">4.3</div>
+              <div class="rstars"><span class="sf">★</span><span class="sf">★</span><span class="sf">★</span><span class="sf">★</span><span class="se">★</span></div>
+              <div class="rcnt">8,400 verified reviews</div>
+            </div>
+            <button class="help-btn">Help Centre →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hack-banner"><span>Team <b>RiskResolvers</b> · Guidewire DEVTrails 2026 · Phase 1</span><span>github.com/thirsyanth/RiskResolvers-GigShieldAI</span></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+/* NAV */
+function go(n){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  const pg=document.getElementById('p-'+n),nb=document.getElementById('n-'+n);
+  if(pg)pg.classList.add('on');if(nb)nb.classList.add('on');
+  if(n==='home')setTimeout(runCounters,300);
+  if(n==='dash')setTimeout(buildCharts,200);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function selP(el){document.querySelectorAll('.ptile').forEach(p=>p.classList.remove('sel'));el.classList.add('sel')}
+function switchTab(btn,type){
+  document.querySelectorAll('.seg-b').forEach(b=>b.classList.remove('on'));btn.classList.add('on');
+  document.getElementById('nrm').style.display=type==='nrm'?'block':'none';
+  document.getElementById('prm').style.display=type==='prm'?'block':'none';
+}
+function activate(){go('dash');setTimeout(()=>{const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),4000);},700)}
+function triggerClaim(){const t=document.getElementById('toast');t.querySelector('.toast-t').textContent='Auto-Claim Triggered';t.querySelector('.toast-s').textContent='Rain 52mm · ₹1,200 queued to UPI in 18 min';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),5000)}
+
+/* LIVE TIME */
+function tick(){const el=document.getElementById('ltime');if(el)el.textContent=new Date().toLocaleTimeString('en-IN')}
+tick();setInterval(tick,1000);
+
+/* COUNTER */
+function count(el,target,pre='',suf='',dec=0){
+  let v=0;const inc=target/55;
+  const t=setInterval(()=>{v+=inc;if(v>=target){v=target;clearInterval(t)}
+    el.textContent=pre+(dec?v.toFixed(dec):Math.floor(v))+suf;
+  },30);
+}
+function runCounters(){
+  count(document.getElementById('c1'),25,'','+ schemes');
+  count(document.getElementById('c2'),840,'₹','Cr');
+  count(document.getElementById('c3'),98.4,'','%',1);
+  count(document.getElementById('c4'),3.2,'','L+',1);
+}
+
+/* CHARTS */
+let built=false;
+function buildCharts(){
+  if(built)return;built=true;
+  const c1=document.getElementById('lc');
+  if(c1)new Chart(c1,{type:'line',data:{
+    labels:['W1','W2','W3','W4','W5','W6','W7','W8'],
+    datasets:[
+      {label:'Earnings',data:[4200,3600,2200,4500,2750,4000,1500,4750],borderColor:'#3b82f6',backgroundColor:'rgba(59,130,246,.07)',fill:true,tension:.45,pointRadius:4,pointBackgroundColor:'#3b82f6',pointBorderColor:'#0b1221',pointBorderWidth:2,borderWidth:2.5},
+      {label:'Protected',data:[4200,3600,3000,4500,3000,4000,3000,4750],borderColor:'#10b981',backgroundColor:'rgba(16,185,129,.04)',fill:true,tension:.45,pointRadius:4,pointBackgroundColor:'#10b981',pointBorderColor:'#0b1221',pointBorderWidth:2,borderWidth:2,borderDash:[6,4]}
+    ]
+  },options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{
+    x:{grid:{color:'rgba(248,250,255,.04)'},ticks:{color:'rgba(248,250,255,.35)',font:{size:10}}},
+    y:{grid:{color:'rgba(248,250,255,.04)'},ticks:{color:'rgba(248,250,255,.35)',font:{size:10},callback:v=>'₹'+(v/1000).toFixed(1)+'k'}}
+  }}});
+  const c2=document.getElementById('dc');
+  if(c2)new Chart(c2,{type:'doughnut',data:{
+    labels:['Heavy Rain','AQI','Curfew','Heat'],
+    datasets:[{data:[42,26,18,14],backgroundColor:['#3b82f6','#f59e0b','#10b981','#ef4444'],borderWidth:3,borderColor:'#111d33',hoverOffset:8}]
+  },options:{responsive:true,maintainAspectRatio:false,cutout:'70%',plugins:{legend:{display:true,position:'right',labels:{color:'rgba(248,250,255,.45)',font:{size:11},boxWidth:10,padding:14}}}}});
+}
+
+/* FLOAT ANIMS */
+const s=document.createElement('style');
+s.textContent=`@keyframes floatA{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}@keyframes floatB{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}`;
+document.head.appendChild(s);
+
+/* FEATURE BAR HOVER */
+document.querySelectorAll('.fc').forEach(c=>{
+  const bar=c.querySelector('.fc-bar');
+  c.addEventListener('mouseenter',()=>bar.style.transform='scaleX(1)');
+  c.addEventListener('mouseleave',()=>bar.style.transform='scaleX(0)');
+});
+
+document.addEventListener('DOMContentLoaded',()=>setTimeout(runCounters,400));
+</script>
+</body>
+</html>
